@@ -3,3 +3,4 @@
 * [3.Librerías de componentes](https://github.com/Edu-Estudios/5Tenedores/wiki/Librer%C3%ADas-de-componentes)
 * [4.React Navigation](https://github.com/Edu-Estudios/5Tenedores/wiki/React-Navigation)
 * [5.Firebase](https://github.com/Edu-Estudios/5Tenedores/wiki/Firebase)
+* [6.Loading](https://github.com/Edu-Estudios/5Tenedores/wiki/Componente-de-Loading)
