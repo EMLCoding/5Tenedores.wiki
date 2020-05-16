@@ -141,93 +141,49 @@ function screenOptions(route, color) {
 }
 ```
 
-## Navegación desde un componente a otro (BORRAR ?)
-En la aplicación se ha utilizado una pantalla de "usuario invitado" para aquel que no ha iniciado sesión. Dentro de esta pantalla existe un botón que te llevará al Login. Para conseguir hacer esta navegación a otro componente/pantalla sin llegar a salir de la pantalla en la que estamos hay que utilizar "withNavigation" de "react-navigation".
+## Navegación desde un componente a otro
+Para poder navegar entre componentes de una misma sección de la app es necesario hacer dos cosas:
+1. Crear el stack de ese componente
+2. Utilizar useNavigation en el componente desde el que viajaremos al nuevo componente
 
-Lo primero de todo será crear el nuevo componente, en este caso el del Login (screens/Account/Login.js).
-
-Lo siguiente es crear la nueva ruta. Como esta es una ruta dentro de la sección (del navbar) "Account" se crea en el componente "AccountStacks.js".
+Para crear el stack habrá que ir al archivo de la sección que queramos, por ejemplo AccountStack.js, y añadir un nuevo stack. Para este caso quedaría así:
 ```javascript
-import LoginScreen from '../screens/Account/Login';
-
-const AccountScreeStacks = createStackNavigator({
-    MyAccount: {
-        screen: MyAccountScreen,
-        navigationOptions: () => ({
-            title: "Mi cuenta"
-        })
-    },
-    // Se crea esta ruta para poder viajar a ella desde la sección de Account
-    Login:{
-        screen: LoginScreen,
-        navigationOptions: () => ({
-            title: "Login"
-        })
-    }
-})
+<Stack.Navigator>
+            <Stack.Screen 
+                /* Este name debe ser único y no es el mismo que el del navigation Tab.screen */
+                name="account"
+                component={Account}
+                options={{title: "Mi cuenta"}}
+            />
+            <Stack.Screen 
+                name="login"
+                component={Login}
+                options={{title: "Iniciar sesión"}}
+            />
+            <Stack.Screen 
+                name="register"
+                component={Register}
+                options={{title: "Nuevo usuario"}}
+            />
+        </Stack.Navigator>
 ```
 
-Lo siguiente es configurar el componente que queremos que nos redireccione a este nuevo componente/pantalla. En este caso es "UserGuest.js". Dentro de esta última parte hay que seguir los siguientes pasos:
-
-1. Importar "withNavigation":
+Luego si queremos tener, por ejemplo, un botón que nos lleve al stack de "register" habrá que usar useNavigation: 
 ```javascript
-// Esto nos permite redireccionar a otro componente/pantalla dentro de este mismo Stack de rutas (AccountStacks.js)
-import {withNavigation} from 'react-navigation';
+import { useNavigation } from '@react-navigation/native';
 ```
-2. Cambiar el "export default". Antes era así:
+
+Luego se crearía la constante y el evento onPress viajaría a ese stack: 
 ```javascript
-export default function UserGuest() {
-    return (
-        <ScrollView style={styles.viewBody} centerContent={true}>
-            <Image source={require("../../../assets/img/user-guest.jpg")} style={styles.image} resizeMode="contain"/>
-            <Text style={styles.title}>Consulta tu perfil de 5 Tenedores</Text>
-            <Text style={styles.description}>
-                ¿Cómo describirías tu mejor restaurante? Busca y visualiza los mejores restaurantes de una forma sencilla, vota cual te ha gustado más y 
-                comenta cómo ha sido tu experiencia?
+const navigation = useNavigation();
+
+    return(
+        <Text style={styles.textRegister}>
+            ¿Aún no tienes una cuenta?{" "}
+            <Text style={styles.btnRegister} onPress={() => navigation.navigate("register")}>
+                Regístrate
             </Text>
-            <View style={styles.viewBtn}>
-                <Button buttonStyle={styles.btnStyle} containerStyle={styles.btnContainer} title="Ver tu perfil" onPress={() => console.log('Hola mundo')}/>
-            </View>es
-        </ScrollView>
+        </Text>
     )
-}
 ```
-Y ahora pasará a ser así:
-```javascript
-// Para que funcione el withNavigation es necesario quitar el antiguo "export default" y añadirle los "props". Estos "props" vienen automáticamente gracias al withNavigation
-function UserGuest(props) {
-    // Esta es la propiedad que se necesita para redireccionar
-    const {navigation} = props;
-    return (
-        <ScrollView style={styles.viewBody} centerContent={true}>
-            <Image source={require("../../../assets/img/user-guest.jpg")} style={styles.image} resizeMode="contain"/>
-            <Text style={styles.title}>Consulta tu perfil de 5 Tenedores</Text>
-            <Text style={styles.description}>
-                ¿Cómo describirías tu mejor restaurante? Busca y visualiza los mejores restaurantes de una forma sencilla, vota cual te ha gustado más y 
-                comenta cómo ha sido tu experiencia?
-            </Text>
-            <View style={styles.viewBtn}>
-                {/* Ahora el botón utilizará una de las props de withNavigation para redireccionar al Login. 
-                El nombre "Login" es el que se le ha puesto a la ruta del AccountScreeStacks (AccountStacks.js)  */}
-                <Button buttonStyle={styles.btnStyle} containerStyle={styles.btnContainer} title="Ver tu perfil" onPress={() => navigation.navigate("Login")}/>
-            </View>
-        </ScrollView>
-    )
-}
-// Esto es lo que otorga las propiedades de "withNavigation" al componente
-export default withNavigation(UserGuest);
-```
-
-**Nota:** hay casos en los que no es necesario importar el "withNavigation". Cuando el componente en el que estamos es uno de los que hace referencia a algún Stack de nuestro navigation, entonces se pueden añadir los "props" sin necesidad de importar el withNavigation.
-
-Por ejemplo en Login.js se hace de esta manera, ya que es uno de los Stack de AccountStacks.
-
-```javascript
-/* import {withNavigation} from 'react-navigation'; No es necesario en este caso*/
-
-// Como este componente es uno de los "principales" de un Stack de navigation, los props de "withNavigation" ya vienen precargados
-export default function Login(props) {
-    const {navigation} = props;
-    ------
-}
-```
+ 
