@@ -11,7 +11,7 @@ Al crear el componente de Loading es necesario que este pueda recibir varios par
 
 Lo siguiente será establecer la apariencia visual y los estilos:
 ```javascript
-export default function Loading() {
+export default function Loading(props) {
     const { isVisible, text } = props;
 
     return (
