@@ -130,6 +130,34 @@ Y para crear el useEffect se escribe el siguiente código, por ejemplo. En este 
   }, [isLoading])
 ```
 
+## Paquete para evitar que el teclado tape los campos de un formulario
+El paquete que se va a utilizar es el siguiente: https://yarnpkg.com/package/react-native-keyboard-aware-scroll-view
+El comando utilizado para instalarlo ha sido: `yarn add react-native-keyboard-aware-scroll-view@~0.9.1`
+
+En el componente donde tengamos el formulario hay que importarlo y lo que sería la View ahora será KeyboardAwareScrollView:
+```javascript
+import React from 'react';
+import { StyleSheet, View, Text, Image } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+
+import RegisterForm from '../../components/Account/RegisterForm';
+
+export default function Register() {
+    return (
+        <KeyboardAwareScrollView>
+            <Image 
+                source={require("../../../assets/img/5-tenedores-letras-icono-logo.png")}
+                resizeMode="contain"
+                style={styles.logo}
+            />
+        
+            <View style={styles.viewForm}>
+                <RegisterForm />
+            </View>
+        </KeyboardAwareScrollView>
+    )
+}
+```
 
 
 
