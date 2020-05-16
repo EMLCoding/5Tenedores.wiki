@@ -33,74 +33,115 @@ Cada pantalla de nuestra aplicación va a estar asociado a un Stack, y cada Stac
 De esta forma un ejemplo de un Stack sería:
 
 ```javascript
-import {createStackNavigator} from 'react-navigation-stack'; // Importación necesaria para crear un Stack
-import RestaurantsScreen from '../screens/Restaurants'; // Importación de la parte de la App a la que está vinculado este Stack
+import React from 'react';
+import { createStackNavigator } from '@react-navigation/stack';
+import Restaurants from '../screens/Restaurants';
 
-// Lo primero es crear la constante que será de tipo createStackNavigator
-const RestaurantsScreenStacks = createStackNavigator({
-    Restaurants: {
-        /* Aquí se indica la pantalla a la que está vinculada el Stack */
-        screen: RestaurantsScreen,
-        navigationOptions: () => ({
-            // Este es el nombre que aparece en la parte superior de la pantalla
-            title: "Restaurantes"
-        })
-    }
-})
+// Se crea el componente Stack
+const Stack = createStackNavigator();
 
-// Hay que exportarlo para poder usarlo en el Navigation.js
-export default RestaurantsScreenStacks;
+export default function RestaurantsStack() {
+    return (
+        <Stack.Navigator>
+            <Stack.Screen 
+                /* Este name debe ser único y no es el mismo que el del navigation Tab.screen */
+                name="restaurants"
+                component={Restaurants}
+                options={{title: "Restaurantes"}}
+            />
+        </Stack.Navigator>
+    )
+}
 ```
 
 Y en el Navigation.js quedaría algo como lo siguiente:
 
 ```javascript
 import React from 'react';
-import {Icon} from 'react-native-elements';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
-// Importaciones necesarias para el Navigation
-import {createAppContainer} from 'react-navigation';
-import {createBottomTabNavigator} from 'react-navigation-tabs'; // Necesario para montar una navegación basada en tabs en la parte inferior de la pantalla
+import RestaurantsStack from './RestaurantsStack';
+import FavoritesStack from './FavoritesStack';
+import TopRestaurantsStack from './TopRestaurantsStack';
+import SearchStack from './SearchStack'
+import AccountStack from './AccountStack';
 
-// Importaciones de los Stacks
-import RestaurantsScreenStacks from './RestaurantsStacks';
+import { Icon } from 'react-native-elements';
 
-// En esta constante irán todas las rutas de navegación
-const NavigationStacks = createBottomTabNavigator(
-    {
-        // Podemos darle cualquier nombre
-        Restaurants: {
-            // Aquí se indica el Stack al que está vinculado
-            screen: RestaurantsScreenStacks,
-            navigationOptions: () => ({
-                // El tabBarLabel será el texto que aparecerá en el menú de navegación
-                tabBarLabel: "Restaurantes",
-                // Y esté será el icono que aparecerá
-                tabBarIcon: ({tintColor}) => (
-                    <Icon type="material-community" name="compass-outline" size={22} color={tintColor}/>
-                )
-            })
-        }
-    },
-    // Se puede crear un objeto para indicar otras propiedades
-    {
-        // Para indicar la página en la que estaremos al abrir la app
-        initialRouteName: "Restaurants",
-        // Para indicar el orden en el que van a aparecer las páginas
-        order: ["Restaurants", "TopLists", "Search", "Account"],
-        // Para indicar el color de la página en la que estamos y el color de las páginas en las que no estamos
-        tabBarOptions: {
-            inactiveTintColor: "#646464",
-            activeTintColor: "#00a680"
-        }
+// Se crea el componente de la barra de navegación
+const Tab = createBottomTabNavigator();
+
+export default function Navigation() {
+    return(
+        <NavigationContainer>
+            {/* initialRouteName es la pagina inicial de la app */}
+            <Tab.Navigator 
+                initialRouteName="restaurants" 
+                tabBarOptions={{
+                    /* Para los colores de la barra de navegacion */
+                    inactiveTintColor: "#646464",
+                    activeTintColor: "#00a680"
+                }}
+                screenOptions={({ route }) => ({
+                    tabBarIcon: ({ color }) => screenOptions(route, color)
+                })}>
+                <Tab.Screen 
+                /* name -> Es el nombre que se va a utilizar para referenciar a esta navegacion */
+                name="restaurants" 
+                /* component -> Tiene que ser el stack (conjunto de paginas) de esa sección de la app */
+                component={RestaurantsStack} 
+                options={{ title: "Restaurantes"}}/>
+                <Tab.Screen 
+                name="favorites" 
+                component={FavoritesStack} 
+                options={{ title: "Favoritos"}}/>
+                <Tab.Screen 
+                name="top-restaurants" 
+                component={TopRestaurantsStack} 
+                options={{ title: "Top 5"}}/>
+                <Tab.Screen 
+                name="search" 
+                component={SearchStack} 
+                options={{ title: "Buscador"}}/>
+                <Tab.Screen 
+                name="account" 
+                component={AccountStack} 
+                options={{ title: "Mi cuenta"}}/>
+            </Tab.Navigator>
+        </NavigationContainer>
+    )
+}
+
+/* Esta función se utiliza para poner los iconos en cada opción de la barra de navegación */
+function screenOptions(route, color) {
+    let iconName;
+
+    switch(route.name) {
+        case "restaurants":
+            iconName = "compass-outline"
+            break;
+        case "favorites":
+            iconName = "heart-outline"
+            break;
+        case "top-restaurants":
+            iconName = "star-outline"
+            break;
+        case "search":
+            iconName = "magnify"
+            break;
+        case "account":
+            iconName = "home-outline"
+            break;
     }
-);
 
-// Por último hay que exportarlo de esta forma para poder llamarlo en el App.js
-export default createAppContainer(NavigationStacks);
+    return (
+        <Icon type="material-community" name={iconName} size={22} color={color} />
+    )
+}
 ```
 
-## Navegación desde un componente a otro
+## Navegación desde un componente a otro (BORRAR ?)
 En la aplicación se ha utilizado una pantalla de "usuario invitado" para aquel que no ha iniciado sesión. Dentro de esta pantalla existe un botón que te llevará al Login. Para conseguir hacer esta navegación a otro componente/pantalla sin llegar a salir de la pantalla en la que estamos hay que utilizar "withNavigation" de "react-navigation".
 
 Lo primero de todo será crear el nuevo componente, en este caso el del Login (screens/Account/Login.js).
