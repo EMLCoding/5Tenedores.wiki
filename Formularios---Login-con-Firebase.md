@@ -244,6 +244,81 @@ function defaultFormValue() {
     }
 }
 ```
+
+## Login con Facebook
+Lo primero es instalar el siguiente paquete:
+`yarn add expo-facebook@~8.1.0`
+
+Lo siguiente será crear una cuenta de Facebook Developers con la cuenta de Facebook:
+![https://developers.facebook.com](Facebook Developers)
+
+Una vez creado, en "Mis aplicaciones" le daremos a "Crear una aplicación". Cuando ya esté creado le damos a Configuración -> Información básica. Abajo del todo le damos a "+ Añadir plataforma"
+
+Para iOS hay que añadir "host.exp.Exponent" en el Bundle ID.
+Para Android hay que añadir "rRw++LUjmZZ+58EbN5DVhGAnkX4=" en Key Hashes.
+
+En Roles -> Usuarios de prueba hay que editar el usuario que está y cambiarle el nombre y la contraseña.
+
+Después de esto hay que habilitar el login por Facebook en firebase.
+
+Por último queda pasar al código.
+Se ha creado un archivo social.js donde guardar algunos datos necesarios para el login de Facebook. Y se ha creado el componente LoginFacebook.js con el siguiente código:
+```javascript
+import React, {useState} from 'react';
+import { SocialIcon } from 'react-native-elements';
+import * as firebase from 'firebase';
+import * as Facebook from 'expo-facebook';
+import {useNavigation} from '@react-navigation/native';
+
+import {FacebookApi} from '../../utils/social';
+import Loading from '../Loading'
+
+export default function LoginFacebook(props) {
+    const {toastRef} = props
+
+    const navigation = useNavigation();
+
+    const [loading, setLoading] = useState(false)
+
+    /* Es necesario que sea asíncrona por la documentación de Facebook */
+    const login = async () => {
+        await Facebook.initializeAsync(FacebookApi.application_id);
+
+        const {type, token} = await Facebook.logInWithReadPermissionsAsync({
+            permissions: FacebookApi.permissions
+        })
+
+        if(type === "success") {
+            setLoading(true)
+            const credentials = firebase.auth().FacebookAuthProvider.credential(token);
+            firebase.auth().signInWithCredential(credentials).then(() => {
+                setLoading(false)
+                navigation.navigate("account")
+            }).catch(() => {
+                setLoading(false)
+                toastRef.current.show("Credenciales incorrectas")
+            })
+        } else if(type === "cancel") {
+            toastRef.current.show("Inicio de sesión cancelado")
+        } else {
+            toastRef.current.show("Error desconocido. Inténtelo más tarde")
+        }
+    }
+
+    return (
+        <>
+            <SocialIcon 
+                title="Iniciar sesión con Facebook"
+                button
+                type="facebook"
+                onPress={login}
+            />
+            <Loading isVisible={loading} text="Iniciando sesión"/>
+        </>
+    )
+}
+```
+
 ## Cerrar sesión de un usuario logueado
 Para cerrar sesión de un usuario loqueado en nuestra app y registrado gracias a Firebase es tan fácil como hacer un botón con el siguiente método:
 
