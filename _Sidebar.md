@@ -4,3 +4,5 @@
 * [4.React Navigation](https://github.com/Edu-Estudios/5Tenedores/wiki/React-Navigation)
 * [5.Firebase](https://github.com/Edu-Estudios/5Tenedores/wiki/Firebase)
 * [6.Loading](https://github.com/Edu-Estudios/5Tenedores/wiki/Componente-de-Loading)
+* [7.]
+* [8.Popup](https://github.com/Edu-Estudios/5Tenedores/wiki/PopUp-Toast)
