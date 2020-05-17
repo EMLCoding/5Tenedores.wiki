@@ -138,7 +138,7 @@ function defaultFormValue() {
 }
 ```
 
-## Permitir Login con Firebase
+## Permitir Crear usuarios con Firebase
 En caso de que el Back de nuestro proyecto sea con Firebase, como es el caso de este proyecto, hay que realizar antes de nada una serie de configuraciones en Firebase para poder hacer un Login desde nuestra App con los datos guardados en Firebase.
 
 1. Abrir nuestro proyecto en Firebase e ir a "Authentication"
@@ -164,6 +164,86 @@ firebase.auth().createUserWithEmailAndPassword(formData.email, formData.password
 ```
 Con esto crearemos el usuario y nos llevará al stack de account el cual se encarga de mostrar la página de usuario loqueado o la página de crear usuario dependiendo si hay un usuario loqueado o no.
 
+## Login
+Para poder iniciar sesión se ha creado el componente LoginForm.js, que es prácticamente igual que el de registro, con la diferencia de que utiliza el método de firebase para iniciar sesión:
+```javascript
+export default function LoginForm(props){
+    const {toastRef} = props
+
+    const [showPassword, setShowPassword] = useState(false)
+    const [formData, setFormData] = useState(defaultFormValue())
+    const [loading, setLoading] = useState(false)
+
+    const navigation = useNavigation();
+
+    const onChange = (e, type) => {
+        setFormData({...formData, [type]: e.nativeEvent.text})
+    }
+
+    const onSubmit = () => {
+        if(isEmpty(formData.email) || isEmpty(formData.password)) {
+            toastRef.current.show("Todos los campos son obligatorios")
+        } else if(!validateEmail(formData.email)) {
+            toastRef.current.show("No existe un usuario con ese correo electrónico")
+        } else {
+            setLoading(true)
+            firebase.auth().signInWithEmailAndPassword(formData.email, formData.password).then(() => {
+                setLoading(false)
+                navigation.navigate("account")
+            }).catch(() => {
+                setLoading(false)
+                toastRef.current.show("Email o contraseña incorrectas")
+            })
+        }
+    }
+
+    return (
+        <View style={styles.formContainer}>
+            <Input 
+                placeholder="Correo electrónico"
+                containerStyle={styles.inputForm}
+                onChange={e => onChange(e, "email")}
+                rightIcon={
+                    <Icon 
+                        type="material-community"
+                        name="at"
+                        iconStyle={styles.iconRight}
+                    />
+                }
+            />
+            <Input 
+                placeholder="Contraseña"
+                containerStyle={styles.inputForm}
+                onChange={e => onChange(e, "password")}
+                password={true}
+                secureTextEntry={showPassword ? false : true}
+                rightIcon={
+                    <Icon 
+                        type="material-community"
+                        name={showPassword ? "eye-off-outline" : "eye-outline"}
+                        iconStyle={styles.iconRight}
+                        onPress={() => setShowPassword(!showPassword)}
+                    />
+                }
+            />
+            <Button 
+                title="Iniciar sesión"
+                containerStyle={styles.btnContainerLogin}
+                buttonStyle={styles.btnLogin}
+                onPress={onSubmit}
+            />
+            <Loading isVisible={loading} text="Iniciando sesión"/>
+        </View>
+    )
+}
+
+function defaultFormValue() {
+    return{
+        email: "",
+        password: ""
+    }
+}
+```
 ## Cerrar sesión de un usuario logueado
 Para cerrar sesión de un usuario loqueado en nuestra app y registrado gracias a Firebase es tan fácil como hacer un botón con el siguiente método:
 
