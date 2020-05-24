@@ -11,3 +11,4 @@
 * [11.Modal/Dialog/Overlay](https://github.com/Edu-Estudios/5Tenedores/wiki/Modal-Dialog-Popup-Overlay)
 * [12.Alert](https://github.com/Edu-Estudios/5Tenedores/wiki/Alert)
 * [13.MapView](https://github.com/Edu-Estudios/5Tenedores/wiki/MapView)
+* [14.Configuraciones para la creación de Restaurantes](https://github.com/Edu-Estudios/5Tenedores/wiki/Creación-de-una-colección-de-datos-en-la-BBDD-(Restaurantes))
