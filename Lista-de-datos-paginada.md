@@ -3,18 +3,18 @@ En React existe un elemento llamado "FlatList" permite mostrar un array de eleme
 El componente se ha utilizado en ListRestaurants.js (components/Restaurants):
 ```javascript
 <FlatList 
-                    /* El array de datos */
-                    data={restaurants}
-                    /* Permite renderizar cada uno de los elementos del array de "data" */
-                    renderItem={(restaurant) => <Restaurant restaurant={restaurant} navigation={navigation}/>}
-                    /* Es obligatorio que sea asi */
-                    keyExtractor={(item, index) => index.toString()}
-                    /* Esta propiedad sirve para indicar cuando se va a ejecutar la funcion del onEndReached. Con 0.5 se va a ejecutar cuando estemos viendo la mitad del ultimo elemento de la lista */
-                    onEndReachedThreshold={0.5}
-                    /* Va a ejecutar la funcion handleLoadMore encargada de cargar nuevos restaurantes. Viene desde Restaurants.js */
-                    onEndReached={handleLoadMore}
-                    ListFooterComponent={<FooterList isLoading={isLoading} />}
-                />
+      /* El array de datos */
+      data={restaurants}
+      /* Permite renderizar cada uno de los elementos del array de "data" */
+      renderItem={(restaurant) => <Restaurant restaurant={restaurant} navigation={navigation}/>}
+      /* Es obligatorio que sea asi */
+      keyExtractor={(item, index) => index.toString()}
+      /* Esta propiedad sirve para indicar cuando se va a ejecutar la funcion del onEndReached. Con 0.5 se va a     ejecutar cuando estemos viendo la mitad del ultimo elemento de la lista */
+      onEndReachedThreshold={0.5}
+      /* Va a ejecutar la funcion handleLoadMore encargada de cargar nuevos restaurantes. Viene desde Restaurants.js */
+      onEndReached={handleLoadMore}
+      ListFooterComponent={<FooterList isLoading={isLoading} />}
+/>
 
 ```
 
