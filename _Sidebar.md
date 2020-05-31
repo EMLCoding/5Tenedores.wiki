@@ -13,3 +13,4 @@
 * [13.MapView](https://github.com/Edu-Estudios/5Tenedores/wiki/MapView)
 * [14.Configuraciones para la creación de Restaurantes](https://github.com/Edu-Estudios/5Tenedores/wiki/Creación-de-una-colección-de-datos-en-la-BBDD-(Restaurantes))
 * [15.Lista paginada](https://github.com/Edu-Estudios/5Tenedores/wiki/Lista-de-datos-paginada)
+* [16.Uso App Mapas del móvil](https://github.com/Edu-Estudios/5Tenedores/wiki/Uso-de-Apple-Google-Maps-para-crear-una-ruta-al-restaurante)
