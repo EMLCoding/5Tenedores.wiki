@@ -15,3 +15,4 @@
 * [15.Lista paginada](https://github.com/Edu-Estudios/5Tenedores/wiki/Lista-de-datos-paginada)
 * [16.Uso App Mapas del móvil](https://github.com/Edu-Estudios/5Tenedores/wiki/Uso-de-Apple-Google-Maps-para-crear-una-ruta-al-restaurante)
 * [17.SQL en React](https://github.com/Edu-Estudios/5Tenedores/wiki/Consultas-SQL-más-elaboradas-para-Firebase)
+* [18.Deployment](https://github.com/Edu-Estudios/5Tenedores/wiki/Deployment)
