@@ -8,11 +8,11 @@ Lo primero que hay que realizar es la instalación de los paquetes necesarios, l
 yarn add @react-navigation/native@~5.1.5
 
 Lo siguiente es instalar las siguientes dependencias:
-expo install react-native-gesture-handler@~1.6.0
-expo install react-native-reanimated@~1.7.0
-expo install react-native-screens@~2.2.0
-expo install react-native-safe-area-context@~0.7.3
-expo install @react-native-community/masked-view@~0.1.6
+* expo install react-native-gesture-handler@~1.6.0
+* expo install react-native-reanimated@~1.7.0
+* expo install react-native-screens@~2.2.0
+* expo install react-native-safe-area-context@~0.7.3
+* expo install @react-native-community/masked-view@~0.1.6
 
 Para poder crear los Stacks es necesario instalar lo siguiente:
 yarn add @react-navigation/stack@~5.2.10
