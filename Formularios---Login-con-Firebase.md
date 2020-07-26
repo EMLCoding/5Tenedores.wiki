@@ -162,7 +162,7 @@ firebase.auth().createUserWithEmailAndPassword(formData.email, formData.password
                 toastRef.current.show("El email ya está en uso. Pruebe de nuevo")
             })
 ```
-Con esto crearemos el usuario y nos llevará al stack de account el cual se encarga de mostrar la página de usuario loqueado o la página de crear usuario dependiendo si hay un usuario loqueado o no.
+Con esto crearemos el usuario y nos llevará al stack de account el cual se encarga de mostrar la página de usuario logueado o la página de crear usuario dependiendo si hay un usuario logueado o no.
 
 ## Login
 Para poder iniciar sesión se ha creado el componente LoginForm.js, que es prácticamente igual que el de registro, con la diferencia de que utiliza el método de firebase para iniciar sesión:
